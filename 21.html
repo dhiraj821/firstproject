@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form onsubmit=" return data()" action="">
+name <input type="text" id="name"><br><br>
+roll <input type="text" id="roll"><br><br>
+Email <input type="text" id="mail"><br><br>
+contact no <input type="text" id="contact"><br><br>
+age <input type="text" id="age"><br><br>
+gender <br><input type="radio">male 
+<input type="radio">Female <br><br>
+Course <select name="" id="branch">
+<option value="">Select branch</option>
+<option value="cse">CSE</option>
+<option value="civil">Civil</option>
+<option value="ece">ECE</option>
+<option value="EE">EE</option>
+</select><br><br>
+Semester <select name="" id="semester">
+<option value="">select semester</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+<option value="8">8</option>
+</select><br>
+<input type="submit">
+    </form>
+    <script>
+function data(){
+var a=document.getElementById("name").value;
+var b=document.getElementById("roll").value;
+var c=document.getElementById("mail").value;
+var c1=document.getElementById("contact").value;
+var d=document.getElementById("age").value;
+var e=document.getElementById("branch").value;
+var f=document.getElementById("semester").value;
+if(a===""||b===""||c===""||c1===""||d===""||e===""||f==="")
+{
+alert("field is mandatory");
+return false;
+}
+if(b.length!=7)
+{
+alert("enter correct roll no");
+return false;
+}
+if(!c.includes("@")||!c.includes(".")){
+alert("Enter correct email ");
+return false;
+}
+if(c1.length!=10){
+alert("Enter correct mobile no")
+return false;
+}
+if(d>=45)
+{
+alert("enter correct age");
+return false;
+}
+else{
+    return true;
+}
+}
+    </script>
+</body>
+</html>

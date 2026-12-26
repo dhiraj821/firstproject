@@ -1,0 +1,62 @@
+#include <stdio.h>
+#include <ctype.h>
+#define MAX 100
+int stack[MAX];
+int top = -1;
+void push(int value)
+{
+    stack[++top] = value;
+}
+int pop()
+{
+    return stack[top--];
+}
+int main()
+{
+    char postfix[MAX];
+    int i;
+    int a, b, result;
+    char ch;
+    printf("Enter postfix expression: ");
+    scanf("%s", postfix);
+    for (i = 0; postfix[i] != '\0'; i++)
+    {
+        ch = postfix[i];
+        if (isdigit(ch))
+        {
+            push(ch - '0');
+        }
+        else
+        {
+            b = pop();
+            a = pop();
+            switch (ch)
+            {
+                case '+':
+                    result = a + b;
+                    break;
+                case '-':
+                    result = a - b;
+                    break;
+                case '*':
+                    result = a * b;
+                    break;
+                case '/':
+                    result = a / b;
+                    break;
+                case '%':
+                    result = a % b;
+                    break;
+                case '^':
+                    result = 1;
+
+                    for (int j = 0; j < b; j++)
+                        result = result * a;
+                    break;
+            }
+            push(result);
+        }
+    }
+    printf("Result = %d\n", pop());
+    return 0;
+}

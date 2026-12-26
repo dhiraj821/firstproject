@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form onsubmit="return data()" action="">
+Name<input type="text" id="name"><br><br>
+roll no <input type="text" id="roll"><br><br>
+E-mail <input type="text" id="mail"><br><br>
+gender <br> Male<input type="radio" >
+Female<input type="radio"><br><br>
+Course<select name="" id="course">
+    <option value="">select course</option>
+    <option value="cse">CSE</option>
+    <option value="civil">CIVIL</option>
+    <option value="ece">ECE</option>
+    <option value="ee">EE</option>
+</select> <br> <br>
+<input type="submit">
+    </form>
+    <table border="1"> 
+<tr>
+<th>Name</th>
+<th>Roll no</th>
+<th>E-mail</th>
+<th>Course</th>
+<th>age</th>
+</tr>
+<tr>
+<td id="tname"></td>
+<td id="troll"></td>
+<td id="tmail"></td>
+<td id="tcourse"></td>
+<td id="tage"></td>
+</tr>
+    </table>
+    <script>
+function data(){
+var a=document.getElementById("name").value;
+var b=document.getElementById("roll").value;
+var c=document.getElementById("mail").value;
+var d=document.getElementById("course").value;
+var age=prompt("enter the age");
+
+document.getElementById("tname").innerHTML=a;
+document.getElementById("troll").innerHTML=b;
+document.getElementById("tmail").innerHTML=c;
+document.getElementById("tcourse").innerHTML=d;
+document.getElementById("tage").innerHTML=age;
+
+return false;
+}
+
+    </script>
+</body>
+</html>
